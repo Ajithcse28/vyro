@@ -4,6 +4,7 @@
 
 **Creator:** Jeevanandhan S  
 **Affiliate Tracking ID:** `jeevanandh0a2-21`
+**Developer:** Ajithkumar k
 
 ---
 

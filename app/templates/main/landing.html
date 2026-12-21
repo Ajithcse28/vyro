@@ -26,7 +26,7 @@ body{margin:0 auto;padding:0 4%;max-width:1350px}
 footer{border-top:1px solid var(--ink);padding:24px 0;font-size:14px}
 .byline img{object-fit:cover;object-position:center top;border-radius:50%}
 </style>
-<header class="static-header"><b>{{ site_name }}</b><nav><a href="#catalog">Products</a>{% include "components/category_menu.html" %}<a href="#videos">Videos &amp; Reels</a></nav></header>
+<header class="static-header"><b>{{ site_name }}</b><nav><a href="#catalog">Products</a>{% include "components/category_menu.html" %}<a href="#videos">Videos &amp; Reels</a></nav><a class="admin-entry" href="http://127.0.0.1:5055/admin/login" target="_blank" rel="noopener noreferrer" title="Requires the VYRO server on this computer">Admin login <small>Local ↗</small></a></header>
 <main>
 {% include "components/edition.html" %}
 <section id="catalog">

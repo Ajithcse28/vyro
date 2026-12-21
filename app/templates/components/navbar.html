@@ -32,6 +32,7 @@
         <button type="submit">Go</button>
       </form>
     </search>
+    <a class="admin-entry" href="{{ url_for('admin.login') }}">Admin login</a>
 
     <button
       type="button"
@@ -72,7 +73,7 @@
       <li><a href="{{ url_for('main.videos') }}">Videos &amp; Reels</a></li>
       <li><a href="{{ url_for('main.about') }}">About VYRO</a></li>
       <li><a href="{{ url_for('main.contact') }}">Contact</a></li>
-      <li><a href="{{ url_for('admin.login') }}">Admin Portal</a></li>
+
     </ul>
   </nav>
 </aside>

@@ -146,3 +146,10 @@ a:hover{color:#8d1a14}
   .static-header .category-panel{width:100%;min-width:0}
   .static-header nav>a,.static-header .category-menu summary{font-size:10px;letter-spacing:.025em}
 }
+
+a.admin-entry{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:10px 15px;background:var(--ink);color:white;white-space:nowrap;font:700 12px Arial,sans-serif;text-transform:uppercase;letter-spacing:.04em}
+a.admin-entry small{font-size:10px;color:#eee}
+a.admin-entry:is(:hover,:focus-visible){background:var(--red);color:white}
+@media(max-width:1190px){.navbar .nav-search{display:none}.navbar .admin-entry{margin-left:auto}.navbar search{display:none}}
+@media(min-width:981px) and (max-width:1190px){.navbar .nav-links{display:none}.navbar .mobile-menu-btn{display:inline-flex}}
+@media(max-width:720px){.static-header nav{order:3;width:100%;justify-content:space-between}.static-header{gap:6px}.navbar{gap:8px}a.admin-entry{padding:10px;font-size:11px}}

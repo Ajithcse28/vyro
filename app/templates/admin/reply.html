@@ -1,0 +1,33 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Reply to {{ msg.name }} — {{ site_name }}{% endblock %}
+{% block page_heading %}Reply to message{% endblock %}
+{% block admin_content %}
+<a class="btn btn-outline btn-sm" href="{{ url_for('admin.messages') }}">← All messages</a>
+<div class="admin-two-col" style="margin-top:1.25rem">
+  <article class="form-panel">
+    <span class="stamp">Original message</span>
+    <h2 style="font-size:1.3rem;margin:1rem 0">{{ msg.subject }}</h2>
+    <strong>{{ msg.name }}</strong>
+    <p>{{ msg.created_at.strftime('%d %b %Y · %H:%M UTC') }}</p>
+    <p style="white-space:pre-wrap">{{ msg.message }}</p>
+  </article>
+  <form class="form-panel" method="post" data-reply-form data-to="{{ msg.email }}" data-subject="{{ msg.subject }}">
+    {{ form.hidden_tag() }}
+    <p><strong>To</strong> &nbsp; {{ msg.email }}<br><strong>Subject</strong> &nbsp; Re: {{ msg.subject }}</p>
+    <div class="form-group">
+      {{ form.body.label }}
+      {{ form.body(class="form-control", rows=10, maxlength=4000, required=true) }}
+      {% for error in form.body.errors %}<span class="form-error" role="alert">{{ error }}</span>{% endfor %}
+    </div>
+    {% if not ready %}
+      <p>Outgoing email isn’t configured. Review your reply and send it from your email app.</p>
+    {% endif %}
+    <div class="inline-actions">
+      {% if ready %}<button class="btn btn-primary" type="submit">Send reply</button>{% endif %}
+      <button type="button" class="btn {{ 'btn-outline' if ready else 'btn-primary' }}" data-open-mail>Open in email app ↗</button>
+      <button type="button" class="btn btn-outline" data-copy-reply>Copy reply</button>
+    </div>
+    <div role="status" data-reply-status></div>
+  </form>
+</div>
+{% endblock %}

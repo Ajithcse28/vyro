@@ -1,0 +1,63 @@
+{% extends "admin/base_admin.html" %}
+
+{% block title %}Contact Messages — {{ site_name }} Admin{% endblock %}
+{% block page_heading %}Contact Messages{% endblock %}
+
+{% block admin_content %}
+<div class="inline-actions" style="margin-bottom: 1.25rem;">
+  <a class="btn {{ 'btn-primary' if filter_state == 'all' else 'btn-outline' }} btn-sm" href="{{ url_for('admin.messages') }}">All</a>
+  <a class="btn {{ 'btn-primary' if filter_state == 'unread' else 'btn-outline' }} btn-sm" href="{{ url_for('admin.messages', state='unread') }}">Unread</a>
+  <a class="btn {{ 'btn-primary' if filter_state == 'read' else 'btn-outline' }} btn-sm" href="{{ url_for('admin.messages', state='read') }}">Read</a>
+</div>
+
+<div class="table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>From</th>
+        <th>Subject &amp; Message</th>
+        <th>Received</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for msg in messages %}
+        <tr>
+          <td>
+            <strong>{{ msg.name }}</strong>
+            <div class="form-hint">{{ msg.email }}</div>
+          </td>
+          <td>
+            <strong>{{ msg.subject }}</strong>
+            <p style="margin: 0.35rem 0 0; font-size: 0.88rem; white-space: pre-line;">{{ msg.message }}</p>
+          </td>
+          <td>{{ msg.created_at.strftime('%d %b %Y %H:%M') }}</td>
+          <td>
+            <span class="badge {{ 'badge-cyan' if not msg.is_read else 'badge-verified' }}">
+              {{ 'Unread' if not msg.is_read else 'Read' }}
+            </span>
+          </td>
+          <td>
+            <div class="inline-actions">
+              <a class="btn btn-primary btn-sm" href="{{ url_for('admin.reply_message', message_id=msg.id) }}">Reply</a>
+              <form method="POST" action="{{ url_for('admin.toggle_message_read', message_id=msg.id) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-outline btn-sm">
+                  {{ 'Mark Unread' if msg.is_read else 'Mark Read' }}
+                </button>
+              </form>
+              <form method="POST" action="{{ url_for('admin.delete_message', message_id=msg.id) }}" data-confirm="Delete message from {{ msg.name }}?">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="5">No contact messages found.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

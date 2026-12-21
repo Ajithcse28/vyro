@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Videos &amp; Reels — {{ site_name }}{% endblock %}
+{% block meta_description %}Watch product videos by {{ creator_name }} on Instagram and YouTube.{% endblock %}
+{% block content %}
+<section class="container section">
+  <div class="section-header">
+    <div>
+      <span class="section-eyebrow">From {{ creator_name }}</span>
+      <h1>Videos &amp; Reels</h1>
+    </div>
+    {% include "components/video_channels.html" %}
+  </div>
+  {% if videos %}
+    {% include "components/video_grid.html" %}
+  {% else %}
+    <p>See the latest product demos on Instagram and YouTube.</p>
+  {% endif %}
+</section>
+{% endblock %}

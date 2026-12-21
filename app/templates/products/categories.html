@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Categories — {{ site_name }}{% endblock %}
+{% block meta_description %}Explore curated technology product categories on VYRO.{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <span class="section-eyebrow">Browse</span>
+    <h1>Product Categories</h1>
+    <p style="margin-top: 0.5rem; max-width: 60ch;">
+      Organized categories for discovering reliable Amazon India tech products without clutter.
+    </p>
+
+    {% if categories %}
+      <div class="grid-cards" style="margin-top: 2rem;">
+        {% for cat in categories %}
+          <article class="card" style="padding: 1.6rem; display: flex; flex-direction: column; gap: 0.75rem;">
+            <div class="product-meta-row">
+              <span class="badge badge-cyan">{{ cat.icon_name|replace('-', ' ')|title }}</span>
+              <span class="mono-code">{{ cat.published_product_count }} published</span>
+            </div>
+            <h2><a href="{{ url_for('products.category_detail', slug=cat.slug) }}">{{ cat.name }}</a></h2>
+            <p style="flex: 1;">{{ cat.description or "Curated Amazon India products in this category." }}</p>
+            <a class="btn btn-outline btn-sm" href="{{ url_for('products.category_detail', slug=cat.slug) }}">
+              View Products
+            </a>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state" style="margin-top: 2rem;">
+        <h2>No categories created yet</h2>
+        <p>Administrators can add categories from the VYRO Admin Dashboard.</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

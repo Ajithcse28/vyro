@@ -1,0 +1,131 @@
+{% extends "admin/base_admin.html" %}
+
+{% block title %}{{ 'Edit Product' if mode == 'edit' else 'New Product' }} — {{ site_name }} Admin{% endblock %}
+{% block page_heading %}{{ 'Edit Product: ' + product.name if mode == 'edit' else 'Add Amazon Affiliate Product' }}{% endblock %}
+
+{% block admin_content %}
+<div class="alert {{ 'alert-success' if paapi_status.configured else 'alert-warning' }}" style="margin-bottom: 1.5rem;">
+  <div>
+    <strong>Amazon PA-API 5.0:</strong>
+    <span>{{ paapi_status.message }}</span>
+  </div>
+  {% if mode == 'edit' %}
+    <form method="POST" action="{{ url_for('admin.sync_product_paapi', product_id=product.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" class="btn btn-outline btn-sm">Sync via PA-API</button>
+    </form>
+  {% endif %}
+</div>
+
+<div class="form-panel">
+  <form method="POST" enctype="multipart/form-data">
+    {{ form.hidden_tag() }}
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 1.25rem;">
+      <div class="form-group">
+        <label for="name">Product Title <span aria-hidden="true">*</span></label>
+        {{ form.name(class="form-control", id="name", required=True) }}
+        {% for error in form.name.errors %}<span class="form-error" role="alert">{{ error }}</span>{% endfor %}
+      </div>
+
+      <div class="form-group">
+        <label for="slug">URL Slug (optional)</label>
+        {{ form.slug(class="form-control", id="slug", autocorrect="off", autocapitalize="none", spellcheck="false") }}
+        <span class="form-hint">Auto-generated from title if left blank.</span>
+        {% for error in form.slug.errors %}<span class="form-error" role="alert">{{ error }}</span>{% endfor %}
+      </div>
+
+      <div class="form-group">
+        <label for="asin">Amazon ASIN <span aria-hidden="true">*</span></label>
+        {{ form.asin(class="form-control", id="asin", required=True, maxlength=10, autocorrect="off", autocapitalize="characters", spellcheck="false") }}
+        <span class="form-hint">10-character ASIN, e.g. B0DCZ3WDTB</span>
+        {% for error in form.asin.errors %}<span class="form-error" role="alert">{{ error }}</span>{% endfor %}
+      </div>
+
+      <div class="form-group">
+        <label for="category_id">Category <span aria-hidden="true">*</span></label>
+        {{ form.category_id(class="form-control", id="category_id", required=True) }}
+        {% for error in form.category_id.errors %}<span class="form-error" role="alert">{{ error }}</span>{% endfor %}
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="amazon_url">Amazon India URL <span aria-hidden="true">*</span></label>
+      {{ form.amazon_url(class="form-control", id="amazon_url", required=True, placeholder="https://www.amazon.in/dp/B0DCZ3WDTB", autocorrect="off", autocapitalize="none", spellcheck="false") }}
+      <span class="form-hint">Validated against amazon.in / amzn.in and automatically tagged with <code>{{ amazon_affiliate_tag }}</code>.</span>
+      {% for error in form.amazon_url.errors %}<span class="form-error" role="alert">{{ error }}</span>{% endfor %}
+    </div>
+
+    <div class="form-group">
+      <label for="short_description">Short Summary <span aria-hidden="true">*</span></label>
+      {{ form.short_description(class="form-control", id="short_description", required=True, maxlength=320) }}
+      {% for error in form.short_description.errors %}<span class="form-error" role="alert">{{ error }}</span>{% endfor %}
+    </div>
+
+    <div class="form-group">
+      <label for="description">Detailed Overview &amp; Review <span aria-hidden="true">*</span></label>
+      {{ form.description(class="form-control", id="description", required=True) }}
+      {% for error in form.description.errors %}<span class="form-error" role="alert">{{ error }}</span>{% endfor %}
+    </div>
+
+    <div class="form-group">
+      <label for="specifications_raw">Specifications (one per line: Label: Value)</label>
+      {{ form.specifications_raw(class="form-control", id="specifications_raw", placeholder="Brand: Xiaomi\nBattery Capacity: 20,000 mAh") }}
+      {% for error in form.specifications_raw.errors %}<span class="form-error" role="alert">{{ error }}</span>{% endfor %}
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 1.25rem;">
+      <div class="form-group">
+        <label for="price_verification_status">Price Verification Status</label>
+        {{ form.price_verification_status(class="form-control", id="price_verification_status") }}
+        {% for error in form.price_verification_status.errors %}<span class="form-error" role="alert">{{ error }}</span>{% endfor %}
+      </div>
+
+      <div class="form-group">
+        <label for="price">Verified Price (INR ₹)</label>
+        {{ form.price(class="form-control", id="price", inputmode="decimal", placeholder="e.g. 1499") }}
+        <span class="form-hint">Displayed only when status is Verified INR Price.</span>
+        {% for error in form.price.errors %}<span class="form-error" role="alert">{{ error }}</span>{% endfor %}
+      </div>
+
+      <div class="form-group">
+        <label for="price_verification_note">Price Verification Note</label>
+        {{ form.price_verification_note(class="form-control", id="price_verification_note") }}
+        {% for error in form.price_verification_note.errors %}<span class="form-error" role="alert">{{ error }}</span>{% endfor %}
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 1.25rem;">
+      <div class="form-group">
+        <label for="image_url">Authorized Amazon Image URL (HTTPS)</label>
+        {{ form.image_url(class="form-control", id="image_url", placeholder="https://m.media-amazon.com/images/I/...") }}
+        <span class="form-hint">Must be HTTPS from official Amazon media CDN (*.media-amazon.com / *.ssl-images-amazon.com).</span>
+        {% for error in form.image_url.errors %}<span class="form-error" role="alert">{{ error }}</span>{% endfor %}
+      </div>
+
+      <div class="form-group">
+        <label for="image_file">Or Upload Authorized Image (PNG/JPG/WEBP)</label>
+        {{ form.image_file(class="form-control", id="image_file", accept=".png,.jpg,.jpeg,.webp") }}
+        {% for error in form.image_file.errors %}<span class="form-error" role="alert">{{ error }}</span>{% endfor %}
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 1.25rem; align-items: center;">
+      <div class="form-group">
+        <label for="publication_status">Publication Status</label>
+        {{ form.publication_status(class="form-control", id="publication_status") }}
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 0.65rem;">
+        {{ form.is_featured(id="is_featured") }}
+        <label for="is_featured" style="margin: 0;">Feature on Homepage</label>
+      </div>
+    </div>
+
+    <div class="inline-actions" style="margin-top: 1rem;">
+      <button type="submit" class="btn btn-primary">{{ 'Update Product' if mode == 'edit' else 'Create Product' }}</button>
+      <a class="btn btn-outline" href="{{ url_for('admin.products') }}">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

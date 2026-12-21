@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Affiliate Disclosure — {{ site_name }}{% endblock %}
+{% block meta_description %}Amazon Associates India affiliate disclosure for VYRO ({{ amazon_affiliate_tag }}).{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container" style="max-width: 820px;">
+    <span class="section-eyebrow">Transparency</span>
+    <h1>Affiliate Disclosure</h1>
+
+    <div class="form-panel" style="margin-top: 1.5rem;">
+      <h2>Amazon Associates Program</h2>
+      <p>
+        <strong>As an Amazon Associate, VYRO earns from qualifying purchases.</strong>
+      </p>
+      <p>
+        VYRO participates in the Amazon India Associates Program (Tracking ID: <code>{{ amazon_affiliate_tag }}</code>), an affiliate advertising program designed to provide a means for sites to earn commissions by linking to <code>amazon.in</code>.
+      </p>
+      <p>
+        When you click a "Check Price on Amazon" link on VYRO and complete an eligible purchase on Amazon India, VYRO may earn a small commission at <strong>no extra cost to you</strong>.
+      </p>
+
+      <h2>Editorial Integrity</h2>
+      <p>
+        Affiliate commissions never influence product honesty. VYRO never fabricates ratings, customer reviews, or unverified prices.
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}

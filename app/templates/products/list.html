@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% from "components/product_card.html" import render_product_card %}
+
+{% block title %}{% if active_category %}{{ active_category.name }} — {% endif %}Products — {{ site_name }}{% endblock %}
+{% block meta_description %}Browse VYRO curated Amazon India products with category filtering, search, and verified INR price sorting.{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-eyebrow">Catalog</span>
+        <h1>{% if active_category %}{{ active_category.name }}{% else %}All Curated Products{% endif %}</h1>
+        {% if active_category and active_category.description %}
+          <p style="margin-top: 0.45rem;">{{ active_category.description }}</p>
+        {% endif %}
+      </div>
+      <span class="mono-code">{{ products|length }} product(s)</span>
+    </div>
+
+    <search>
+      <form class="filter-bar" action="{{ url_for('products.list_products') }}" method="GET">
+        <div class="filter-field">
+          <label for="filter-q">Keyword or ASIN</label>
+          <input
+            id="filter-q"
+            class="form-control"
+            type="search"
+            name="q"
+            value="{{ q }}"
+            placeholder="e.g. Xiaomi, Power Bank, B0DCZ3WDTB"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+          >
+        </div>
+
+        <div class="filter-field">
+          <label for="filter-category">Category</label>
+          <select id="filter-category" class="form-control" name="category">
+            <option value="">All Categories</option>
+            {% for cat in categories %}
+              <option value="{{ cat.slug }}" {% if active_category and active_category.id == cat.id %}selected{% endif %}>
+                {{ cat.name }} ({{ cat.published_product_count }})
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label for="filter-sort">Sort By</label>
+          <select id="filter-sort" class="form-control" name="sort">
+            <option value="latest" {% if sort_by == 'latest' %}selected{% endif %}>Featured &amp; Latest</option>
+            <option value="name" {% if sort_by == 'name' %}selected{% endif %}>Name (A–Z)</option>
+            <option value="price_asc" {% if sort_by == 'price_asc' %}selected{% endif %}>Verified Price: Low to High</option>
+            <option value="price_desc" {% if sort_by == 'price_desc' %}selected{% endif %}>Verified Price: High to Low</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Apply Filters</button>
+        {% if q or active_category or sort_by != 'latest' %}
+          <a class="btn btn-outline" href="{{ url_for('products.list_products') }}">Reset</a>
+        {% endif %}
+      </form>
+    </search>
+
+    {% if sort_by in ['price_asc', 'price_desc'] and not has_verified_prices and products %}
+      <div class="alert alert-warning" style="margin-bottom: 1.5rem;">
+        <span>Products without a verified INR price remain listed with "Check Live Price on Amazon" so unverified values are never shown.</span>
+      </div>
+    {% endif %}
+
+    {% if products %}
+      <div class="grid-cards">
+        {% for product in products %}
+          {{ render_product_card(product) }}
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <h2>No matching products found</h2>
+        <p>Try clearing your filters or searching with a broader term.</p>
+        <a class="btn btn-primary" href="{{ url_for('products.list_products') }}">Show All Products</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

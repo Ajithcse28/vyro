@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+env/
+
+# Flask / Instance
+instance/
+*.db
+*.sqlite
+*.sqlite3
+.webassets-cache
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# Uploads (keep .gitkeep)
+app/static/uploads/*
+!app/static/uploads/.gitkeep
+
+# Testing & Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+.preview/
+.tools/
+output/
+
+.vercel/
+node_modules/
+*.cred
+*.pem
+*.key
+.env.*
+!.env.example

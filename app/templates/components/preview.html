@@ -1,0 +1,30 @@
+{% macro preview(item, style, static_page=false, priority=false) %}
+  {% set source = item.primary_image_src %}
+  <div class="{{ style }} preview-frame">
+    {% if source and (not static_page or source.startswith('https://') or (source.startswith('/static/img/') and source.endswith('.avif'))) %}
+      {% set internal = style == 'product-media' and not static_page %}
+      <a class="photo-link" {% if internal %}href="{{ url_for('products.detail', slug=item.slug) }}"{% else %}href="{{ item.affiliate_url }}" target="_blank" rel="nofollow sponsored noopener noreferrer"{% endif %}>
+        <img src="{{ source }}" alt="{{ item.name }}" width="500" height="500"
+             {% if priority %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+      </a>
+    {% endif %}
+    <a class="preview-alternative" href="{{ item.affiliate_url }}" target="_blank" rel="nofollow sponsored noopener noreferrer">
+      <svg viewBox="0 0 120 100" width="110" height="92" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round">
+        {% if item.asin == 'B0DL61V1LH' %}
+        <g transform="rotate(30 60 50)">
+          <path d="M50 8 60 31 70 8 78 29 69 46H51L42 29Z" fill="#bfd0dc"/>
+          <path d="M55 45 Q39 59 38 90 M65 45 Q81 59 82 90" stroke-width="13" stroke-linecap="round"/>
+          <path d="M55 49 Q40 64 38 90 M65 49 Q80 64 82 90" stroke="#0ca59e" stroke-width="9" stroke-linecap="round"/>
+          <circle cx="60" cy="38" r="5" fill="white"/>
+        </g>
+        {% else %}
+        <path d="M60 8 102 29 60 51 18 29Z" fill="#83ded4"/>
+        <path d="M18 29V71L60 93 102 71V29L60 51Z" fill="#def4f4"/>
+        <path d="M60 51V93M39 19 81 40V56"/>
+        {% endif %}
+      </svg>
+      <span>{{ 'Cutter illustration' if item.asin == 'B0DL61V1LH' else 'Photo unavailable' }}</span>
+      <strong>View photos on Amazon ↗</strong>
+    </a>
+  </div>
+{% endmacro %}

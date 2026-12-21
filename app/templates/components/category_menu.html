@@ -1,0 +1,16 @@
+<details class="category-menu">
+  <summary>Categories</summary>
+  <div class="category-panel">
+    <a href="{{ '#catalog' if standalone else url_for('products.categories') }}" data-category="">All categories</a>
+    {% for cat in nav_categories %}
+      {% set count = cat.published_product_count %}
+      {% if count %}
+        <a href="{{ '#catalog' if standalone else url_for('products.category_detail',slug=cat.slug) }}"
+           data-category="{{ cat.slug }}"
+           {% if not standalone and request.endpoint == 'products.category_detail' and request.view_args.slug == cat.slug %}aria-current="page"{% endif %}>
+          <span>{{ cat.name }}</span><small>{{ count }}</small>
+        </a>
+      {% endif %}
+    {% endfor %}
+  </div>
+</details>

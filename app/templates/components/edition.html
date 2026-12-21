@@ -1,0 +1,26 @@
+<section class="edition">
+  <div class="edition-intro">
+    <span class="stamp">Collection 01 &nbsp; / &nbsp; India</span>
+    <h1>Everyday<br>gear<span>.</span></h1>
+    <p>Tools, audio and daily essentials picked by {{ creator_name }}.</p>
+    <a class="shop-link" href="{{ '#catalog' if standalone else url_for('products.list_products') }}">Shop all {{ products|length }} picks &nbsp; ↗</a>
+  </div>
+  <div class="portrait-stage">
+    <img class="cover-portrait" src="{% if standalone %}data:image/png;base64,{{ portrait }}{% else %}{{ url_for('static', filename='img/creator.png') }}{% endif %}" alt="{{ creator_name }}" fetchpriority="high">
+    {% for item in products if item.asin in ['B000OCFFMW','B0DBGP48NW','B00XJC7HUW','B0BFRJ51BQ'] and item.primary_image_src and (not standalone or item.primary_image_src.startswith('https://')) %}
+    <a class="float-item float-{{ item.asin }}" href="{{ item.affiliate_url }}" target="_blank" rel="nofollow sponsored noopener noreferrer" title="{{ item.name }}">
+      <img src="{{ item.primary_image_src }}" alt="{{ item.name }}">
+    </a>
+    {% endfor %}
+  </div>
+  {% include "components/carousel.html" %}
+</section>
+<div class="edition-note">As an Amazon Associate I earn from qualifying purchases.</div>
+<script>
+document.querySelectorAll('.float-item img').forEach(img => {
+  const check = () => { if (img.naturalWidth < 2) img.parentElement?.remove(); };
+  img.addEventListener('error', check);
+  img.addEventListener('load', check);
+  if (img.complete) check();
+});
+</script>

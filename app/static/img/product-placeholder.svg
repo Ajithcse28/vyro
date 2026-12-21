@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" fill="none">
+  <defs>
+    <linearGradient id="stageBg" x1="0" y1="0" x2="640" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#071124"/>
+      <stop offset="100%" stop-color="#0f2142"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="480" fill="url(#stageBg)"/>
+  <g opacity="0.18" stroke="#00e5ff" stroke-width="1">
+    <path d="M0 120H640M0 240H640M0 360H640"/>
+    <path d="M160 0V480M320 0V480M480 0V480"/>
+  </g>
+  <rect x="240" y="140" width="160" height="160" rx="24" fill="#0b162c" stroke="#00e5ff" stroke-opacity="0.45" stroke-width="2"/>
+  <path d="M286 196H354V248H286V196Z" stroke="#00e5ff" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="305" cy="213" r="6" fill="#00e5ff"/>
+  <path d="M290 244L314 222L329 235L339 225L350 244" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="320" y="346" text-anchor="middle" fill="#e2e8f0" font-family="sans-serif" font-size="16" font-weight="600" letter-spacing="1.2">AUTHORIZED AMAZON IMAGE PENDING</text>
+  <text x="320" y="372" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="13">View official photos directly on Amazon India</text>
+</svg>

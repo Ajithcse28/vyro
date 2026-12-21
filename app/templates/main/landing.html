@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-IN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product picks | {{ site_name }} India</title>
+<meta name="description" content="Browse tools, audio, photography gear and everyday products on Amazon India.">
+<style>
+{{ css|safe }}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:0 4%;max-width:1350px}
+.static-header,footer,.byline{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.static-header{min-height:74px;border-bottom:1px solid var(--line);padding:12px 0}
+.static-header nav{display:flex;gap:16px;flex-wrap:wrap}
+.static-header a:hover{color:var(--red)}
+#catalog{padding-top:26px}
+#catalog h2{margin:0 0 16px}
+#find{display:block;width:min(100%,480px);font:inherit;padding:12px;margin:6px 0 24px;border:1px solid #96958e;background:white}
+.shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:14px}
+.listing{background:white;padding:18px;border:1px solid var(--line);overflow-wrap:anywhere}
+.listing:not([hidden]){display:flex;flex-direction:column}
+.listing-photo{margin-bottom:16px}
+.listing-photo img{width:100%;height:220px;object-fit:contain;display:block}
+.listing small{color:var(--red);font-size:10px}
+.listing h3{font-size:20px;margin:10px 0 0}
+.listing a:last-child{margin-top:auto;font-weight:bold}
+footer{border-top:1px solid var(--ink);padding:24px 0;font-size:14px}
+.byline img{object-fit:cover;object-position:center top;border-radius:50%}
+</style>
+<header class="static-header"><b>{{ site_name }}</b><nav><a href="#catalog">Products</a>{% include "components/category_menu.html" %}<a href="#videos">Videos &amp; Reels</a></nav></header>
+<main>
+{% include "components/edition.html" %}
+<section id="catalog">
+<h2 id="catalog-title" tabindex="-1">Browse all {{ products|length }} products</h2>
+<button type="button" class="shop-link" id="reset-group" hidden>Show all products</button>
+<label for="find">Search by name, category or ASIN</label>
+<input type="search" id="find" placeholder="Try Stanley or Audio">
+<div class="shelf">
+{% for item in products %}
+<section class="listing" data-group="{{ item.category.slug }}">
+{% from "components/preview.html" import preview %}
+{{ preview(item, "listing-photo", static_page=true) }}
+<small>{{ item.category.name }} · {{ item.asin }}</small>
+<h3>{{ item.name }}</h3>
+<p>{{ item.short_description }}</p>
+<a href="{{ item.affiliate_url }}" target="_blank" rel="nofollow sponsored noopener noreferrer">Check price on Amazon ↗</a>
+</section>
+{% endfor %}
+</div>
+<p id="empty" role="status" hidden>No products match your search.</p>
+</section>
+{% include "components/category_events.html" %}
+<script>
+const search = document.getElementById('find');
+const heading = document.getElementById('catalog-title');
+const resetGroup = document.getElementById('reset-group');
+const fullTitle = heading.textContent;
+let selectedGroup = '';
+function filterProducts() {
+  const query = search.value.toLowerCase().trim();
+  for (const row of document.querySelectorAll('.listing')) {
+    row.hidden = !!(selectedGroup && row.dataset.group !== selectedGroup)
+      || !row.textContent.toLowerCase().includes(query);
+  }
+  document.getElementById('empty').hidden = !!document.querySelector('.listing:not([hidden])');
+}
+function selectGroup(link) {
+  selectedGroup = link.dataset.category || '';
+  heading.textContent = selectedGroup ? link.querySelector('span').textContent : fullTitle;
+  resetGroup.hidden = !selectedGroup;
+  search.value = '';
+  filterProducts();
+  heading.focus({preventScroll:true});
+}
+search.addEventListener('input', filterProducts);
+for (const link of document.querySelectorAll('a[href="#catalog"], #reset-group')) {
+  link.addEventListener('click', () => selectGroup(link));
+}
+</script>
+<section id="videos" style="margin:48px 0">
+  <h2>Videos &amp; Reels</h2>
+  {% include "components/video_channels.html" %}
+  {% if videos %}{% include "components/video_grid.html" %}{% endif %}
+</section>
+</main>
+<footer><span class="byline">Curated by {{ creator_name }}</span> Amazon India affiliate links
+<a href="mailto:{{ creator_email }}">Contact {{ site_name }}</a></footer>
+{% include "components/preview_support.html" %}
+</html>
+
+

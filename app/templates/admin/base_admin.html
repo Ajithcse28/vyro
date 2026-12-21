@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Admin — {{ site_name }}{% endblock %}</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/favicon.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/pick.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="portal-head">
+    <div class="portal-width portal-row">
+      <a class="brand-logo" href="{{ url_for('admin.dashboard') if current_user.is_authenticated else url_for('main.index') }}"><span>VYRO</span></a>
+      <span class="portal-label">Admin</span>
+      <a class="store-link" href="{{ url_for('main.index') }}">View store ↗</a>
+      {% if current_user.is_authenticated %}
+        <a class="profile-link" href="{{ url_for('admin.account') }}">{{ current_user.display_name }}</a>
+        <form method="POST" action="{{ url_for('admin.logout') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="btn btn-outline btn-sm">Sign out</button>
+        </form>
+      {% endif %}
+    </div>
+    {% if current_user.is_authenticated %}
+    <div class="portal-width">
+      <nav aria-label="Admin pages">
+        <ul class="admin-nav">
+          <li><a href="{{ url_for('admin.dashboard') }}" {% if request.endpoint == 'admin.dashboard' %}aria-current="page"{% endif %}>Overview</a></li>
+          <li><a href="{{ url_for('admin.products') }}" {% if request.endpoint in ['admin.products', 'admin.create_product', 'admin.edit_product'] %}aria-current="page"{% endif %}>Products</a></li>
+          <li><a href="{{ url_for('admin.categories') }}" {% if request.endpoint == 'admin.categories' %}aria-current="page"{% endif %}>Categories</a></li>
+          <li><a href="{{ url_for('admin.videos') }}" {% if request.endpoint == 'admin.videos' %}aria-current="page"{% endif %}>Videos &amp; Reels</a></li>
+          <li><a href="{{ url_for('admin.messages') }}" {% if request.endpoint in ['admin.messages', 'admin.reply_message'] %}aria-current="page"{% endif %}>Messages</a></li>
+          <li><a href="{{ url_for('admin.account') }}" {% if request.endpoint == 'admin.account' %}aria-current="page"{% endif %}>Account</a></li>
+        </ul>
+      </nav>
+    </div>
+    {% endif %}
+  </header>
+  <main class="portal-width admin-content" id="main-content">
+    {% include "components/flash_messages.html" %}
+    {% block workspace %}
+      <div class="admin-topbar">
+        <h1>{% block page_heading %}Dashboard{% endblock %}</h1>
+        {% if request.endpoint == 'admin.dashboard' %}
+          <a class="btn btn-primary" href="{{ url_for('admin.create_product') }}">+ Add product</a>
+        {% endif %}
+      </div>
+      {% block admin_content %}{% endblock %}
+    {% endblock %}
+  </main>
+  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/admin.js') }}" defer></script>
+</body>
+</html>

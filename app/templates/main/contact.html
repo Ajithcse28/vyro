@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Contact {{ site_name }} — {{ creator_name }}{% endblock %}
+{% block meta_description %}Get in touch with VYRO and {{ creator_name }} for product inquiries, partnerships, or feedback.{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container" style="max-width: 860px;">
+    <span class="section-eyebrow">Get In Touch</span>
+    <h1>Contact VYRO</h1>
+    <p style="margin-top: 0.6rem;">
+      Have a question about a listed product, correction request, or collaboration inquiry? Send a message below or reach {{ creator_name }} directly via <a href="mailto:{{ creator_email }}">{{ creator_email }}</a>.
+    </p>
+
+    <div class="form-panel" style="margin-top: 1.75rem;">
+      <form method="POST" action="{{ url_for('main.contact') }}" aria-labelledby="contact-form-title">
+        {{ form.hidden_tag() }}
+        <h2 id="contact-form-title" style="font-size: 1.25rem; margin-bottom: 1.25rem;">Send a Direct Message</h2>
+
+        <div class="form-group">
+          <label for="name">Full Name <span aria-hidden="true">*</span></label>
+          {{ form.name(class="form-control", id="name", autocomplete="name", required=True, minlength=2, maxlength=120) }}
+          {% for error in form.name.errors %}
+            <span class="form-error" role="alert">{{ error }}</span>
+          {% endfor %}
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address <span aria-hidden="true">*</span></label>
+          {{ form.email(class="form-control", id="email", type="email", inputmode="email", autocomplete="email", autocorrect="off", autocapitalize="none", spellcheck="false", required=True) }}
+          {% for error in form.email.errors %}
+            <span class="form-error" role="alert">{{ error }}</span>
+          {% endfor %}
+        </div>
+
+        <div class="form-group">
+          <label for="subject">Subject <span aria-hidden="true">*</span></label>
+          {{ form.subject(class="form-control", id="subject", required=True, minlength=3, maxlength=200) }}
+          {% for error in form.subject.errors %}
+            <span class="form-error" role="alert">{{ error }}</span>
+          {% endfor %}
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message <span aria-hidden="true">*</span></label>
+          {{ form.message(class="form-control", id="message", required=True, minlength=10, maxlength=4000) }}
+          <span class="form-hint">Minimum 10 characters. Messages are stored securely in VYRO's database for administrator review.</span>
+          {% for error in form.message.errors %}
+            <span class="form-error" role="alert">{{ error }}</span>
+          {% endfor %}
+        </div>
+
+        <button type="submit" class="btn btn-primary">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

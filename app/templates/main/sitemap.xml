@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {% for url in static_urls %}
+  <url>
+    <loc>{{ url }}</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  {% endfor %}
+  {% for category in categories %}
+  <url>
+    <loc>{{ site_url }}{{ url_for('products.category_detail', slug=category.slug) }}</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  {% endfor %}
+  {% for product in products %}
+  <url>
+    <loc>{{ site_url }}{{ url_for('products.detail', slug=product.slug) }}</loc>
+    <lastmod>{{ product.updated_at.strftime('%Y-%m-%d') }}</lastmod>
+    <changefreq>daily</changefreq>
+  </url>
+  {% endfor %}
+</urlset>

@@ -1,0 +1,45 @@
+{% macro render_product_card(product) %}
+<article class="card product-card">
+{% from "components/preview.html" import preview %}
+{{ preview(product, "product-media") }}
+  <div class="product-body">
+    <div class="product-meta-row">
+      <a class="badge badge-cyan" href="{{ url_for('products.category_detail', slug=product.category.slug) }}">
+        {{ product.category.name }}
+      </a>
+      <span class="mono-code">ASIN: {{ product.asin }}</span>
+    </div>
+
+    <h3 class="product-title">
+      <a href="{{ url_for('products.detail', slug=product.slug) }}">{{ product.name }}</a>
+    </h3>
+
+    <p class="product-desc">{{ product.short_description }}</p>
+
+    <div class="price-block">
+      {% if product.has_verified_price %}
+        <span class="price-value">{{ product.formatted_price }}</span>
+        <span class="badge badge-verified">Verified INR</span>
+      {% else %}
+        <span class="price-unverified-text">Check Live Price on Amazon</span>
+        
+      {% endif %}
+    </div>
+
+    <div class="product-actions">
+      <a class="btn btn-outline btn-sm" href="{{ url_for('products.detail', slug=product.slug) }}">
+        Product Details
+      </a>
+      <a
+        class="btn btn-amazon btn-sm"
+        href="{{ product.affiliate_url }}"
+        target="_blank"
+        rel="nofollow sponsored noopener noreferrer"
+      >
+        Check Price on Amazon
+      </a>
+    </div>
+  </div>
+</article>
+{% endmacro %}
+

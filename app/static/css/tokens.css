@@ -1,0 +1,66 @@
+/* VYRO Design System Tokens — Design 2 (Premium Dark Navy + Neon Cyan) */
+
+:root {
+  /* Core Surfaces */
+  --bg-canvas: #050b18;
+  --bg-deep: #030712;
+  --bg-elevated: #0b162c;
+  --bg-surface: #112240;
+  --bg-surface-hover: #162c52;
+  --bg-glass: rgba(9, 19, 38, 0.82);
+
+  /* Brand Accents */
+  --accent-cyan: #00e5ff;
+  --accent-cyan-bright: #5eeeff;
+  --accent-cyan-dim: #0891b2;
+  --accent-cyan-soft: rgba(0, 229, 255, 0.12);
+  --accent-indigo: #38bdf8;
+  --gradient-brand: linear-gradient(135deg, #00e5ff 0%, #38bdf8 55%, #6366f1 100%);
+  --gradient-surface: linear-gradient(180deg, rgba(17, 34, 64, 0.85) 0%, rgba(11, 22, 44, 0.95) 100%);
+
+  /* Text Hierarchy */
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --text-on-accent: #04101f;
+
+  /* Semantic Status */
+  --status-success: #10b981;
+  --status-success-soft: rgba(16, 185, 129, 0.14);
+  --status-warning: #f59e0b;
+  --status-warning-soft: rgba(245, 158, 11, 0.14);
+  --status-danger: #ef4444;
+  --status-danger-soft: rgba(239, 68, 68, 0.14);
+
+  /* Borders & Glows */
+  --border-subtle: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(148, 163, 184, 0.3);
+  --border-cyan: rgba(0, 229, 255, 0.38);
+  --shadow-card: 0 12px 32px rgba(2, 6, 23, 0.55);
+  --shadow-glow: 0 0 28px rgba(0, 229, 255, 0.22);
+
+  /* Typography */
+  --font-display: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Spacing & Layout */
+  --container-max: 1240px;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+
+  /* Radii & Motion */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-base: 260ms;
+}

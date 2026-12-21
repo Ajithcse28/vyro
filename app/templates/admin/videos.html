@@ -1,0 +1,97 @@
+{% extends "admin/base_admin.html" %}
+
+{% block title %}Videos & Reels — {{ site_name }} Admin{% endblock %}
+{% block page_heading %}Videos &amp; Reels{% endblock %}
+
+{% block admin_content %}
+<div class="admin-two-col">
+  <div class="form-panel">
+    <h2 style="font-size: 1.2rem; margin-bottom: 1.15rem;">
+      {{ 'Edit Video' if editing_video else 'Add video or post' }}
+    </h2>
+    <form method="POST" action="{{ url_for('admin.videos') }}">
+      {{ form.hidden_tag() }}
+      {% if editing_video %}
+        <input type="hidden" name="video_id_db" value="{{ editing_video.id }}">
+      {% endif %}
+
+      <div class="form-group">
+        <label for="vid-title">Video Title</label>
+        {{ form.title(class="form-control", id="vid-title", required=True) }}
+        {% for error in form.title.errors %}<span class="form-error" role="alert">{{ error }}</span>{% endfor %}
+      </div>
+
+      <div class="form-group">
+        <label for="vid-url">Instagram or YouTube link</label>
+        {{ form.youtube_url(class="form-control", id="vid-url", required=True, placeholder="https://www.instagram.com/reel/...") }}
+        <small class="form-hint">Paste a public Instagram Reel, post or YouTube video link. For Instagram, allow embedding on the original post.</small>
+        {% for error in form.youtube_url.errors %}<span class="form-error" role="alert">{{ error }}</span>{% endfor %}
+      </div>
+
+      <div class="form-group">
+        <label for="vid-product">Linked Product (optional)</label>
+        {{ form.product_id(class="form-control", id="vid-product") }}
+      </div>
+
+      <div class="form-group">
+        <label for="vid-desc">Description</label>
+        {{ form.description(class="form-control", id="vid-desc") }}
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1.25rem;">
+        {{ form.is_published(id="vid-pub") }}
+        <label for="vid-pub" style="margin: 0;">Publish on Website</label>
+      </div>
+
+      <div class="inline-actions">
+        <button type="submit" class="btn btn-primary">{{ 'Update Video' if editing_video else 'Add Video' }}</button>
+        {% if editing_video %}
+          <a class="btn btn-outline" href="{{ url_for('admin.videos') }}">Cancel</a>
+        {% endif %}
+      </div>
+    </form>
+  </div>
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Platform</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for vid in videos %}
+          <tr>
+            <td>
+              <strong>{{ vid.title }}</strong>
+              {% if vid.product %}
+                <div class="form-hint">Linked: {{ vid.product.name }}</div>
+              {% endif %}
+            </td>
+            <td><a target="_blank" rel="noopener noreferrer" href="{{ vid.youtube_url }}">{{ vid.platform }} ↗</a></td>
+            <td>
+              <span class="badge {{ 'badge-verified' if vid.is_published else 'badge-pending' }}">
+                {{ 'Published' if vid.is_published else 'Hidden' }}
+              </span>
+            </td>
+            <td>
+              <div class="inline-actions">
+                <a class="btn btn-outline btn-sm" href="{{ url_for('admin.videos', edit=vid.id) }}">Edit</a>
+                <form method="POST" action="{{ url_for('admin.delete_video', video_id=vid.id) }}" data-confirm="Remove video '{{ vid.title }}'?">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <button type="submit" class="btn btn-danger btn-sm">Remove</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="4">No videos added yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

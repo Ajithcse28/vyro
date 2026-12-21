@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" fill="none">
+  <defs>
+    <linearGradient id="vyroGrad" x1="0" y1="0" x2="320" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b162c"/>
+      <stop offset="100%" stop-color="#10254a"/>
+    </linearGradient>
+    <linearGradient id="cyanRing" x1="40" y1="40" x2="280" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00e5ff"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.3"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="320" rx="28" fill="url(#vyroGrad)"/>
+  <circle cx="160" cy="160" r="118" stroke="url(#cyanRing)" stroke-width="2" stroke-dasharray="8 8"/>
+  <circle cx="160" cy="126" r="44" fill="#172c54" stroke="#00e5ff" stroke-opacity="0.45" stroke-width="2"/>
+  <path d="M84 258C84 216.026 118.026 182 160 182C201.974 182 236 216.026 236 258" fill="#172c54" stroke="#00e5ff" stroke-opacity="0.45" stroke-width="2"/>
+  <text x="160" y="294" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="13" letter-spacing="2">CREATOR PHOTO PENDING</text>
+</svg>

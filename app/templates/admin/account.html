@@ -1,0 +1,59 @@
+{% extends "admin/base_admin.html" %}
+
+{% block title %}Account & Security — {{ site_name }} Admin{% endblock %}
+{% block page_heading %}Account &amp; Security{% endblock %}
+
+{% block admin_content %}
+<div class="admin-two-col">
+  <div class="form-panel">
+    <h2 style="font-size: 1.2rem; margin-bottom: 1rem;">Change Password</h2>
+    <form method="POST" action="{{ url_for('admin.account') }}">
+      {{ form.hidden_tag() }}
+
+      <div class="form-group">
+        <label for="current_password">Current Password</label>
+        {{ form.current_password(class="form-control", id="current_password", autocomplete="current-password", required=True) }}
+        {% for error in form.current_password.errors %}<span class="form-error" role="alert">{{ error }}</span>{% endfor %}
+      </div>
+
+      <div class="form-group">
+        <label for="new_password">New Password</label>
+        {{ form.new_password(class="form-control", id="new_password", autocomplete="new-password", minlength=10, required=True) }}
+        <span class="form-hint">Minimum 10 characters.</span>
+        {% for error in form.new_password.errors %}<span class="form-error" role="alert">{{ error }}</span>{% endfor %}
+      </div>
+
+      <div class="form-group">
+        <label for="confirm_password">Confirm New Password</label>
+        {{ form.confirm_password(class="form-control", id="confirm_password", autocomplete="new-password", minlength=10, required=True) }}
+        {% for error in form.confirm_password.errors %}<span class="form-error" role="alert">{{ error }}</span>{% endfor %}
+      </div>
+
+      <button type="submit" class="btn btn-primary">Update Password</button>
+    </form>
+  </div>
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Administrator</th>
+          <th>Username</th>
+          <th>Email</th>
+          <th>Last Login</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for admin_user in admins %}
+          <tr>
+            <td><strong>{{ admin_user.display_name }}</strong></td>
+            <td><code>{{ admin_user.username }}</code></td>
+            <td>{{ admin_user.email }}</td>
+            <td>{{ admin_user.last_login_at.strftime('%d %b %Y %H:%M') if admin_user.last_login_at else 'Never' }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

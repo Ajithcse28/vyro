@@ -1,0 +1,6 @@
+<a class="product-cell" href="{{ url_for('admin.edit_product', product_id=product.id) }}">
+  {% if product.primary_image_src %}
+    <img src="{{ product.primary_image_src }}" width="52" height="52" loading="lazy" alt="" referrerpolicy="no-referrer">
+  {% endif %}
+  <span>{{ product.name }}<small>{{ product.asin }}</small></span>
+</a>

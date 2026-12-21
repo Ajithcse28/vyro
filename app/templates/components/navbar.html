@@ -1,0 +1,81 @@
+<header class="site-header">
+  <div class="container navbar">
+    <a class="brand-logo" href="{{ url_for('main.index') }}" aria-label="{{ site_name }} Home">
+      <img class="brand-mark" src="{{ url_for('static', filename='img/favicon.svg') }}" alt="" width="36" height="36">
+      <span>VYRO</span>
+    </a>
+
+    <nav aria-label="Primary Navigation">
+      <ul class="nav-links">
+        <li><a href="{{ url_for('main.index') }}" {% if request.endpoint == 'main.index' %}aria-current="page"{% endif %}>Home</a></li>
+        <li><a href="{{ url_for('products.list_products') }}" {% if request.endpoint in ['products.list_products', 'products.detail'] %}aria-current="page"{% endif %}>Products</a></li>
+        <li>{% include "components/category_menu.html" %}</li>
+        <li><a href="{{ url_for('main.videos') }}" {% if request.endpoint == 'main.videos' %}aria-current="page"{% endif %}>Videos &amp; Reels</a></li>
+        <li><a href="{{ url_for('main.about') }}" {% if request.endpoint == 'main.about' %}aria-current="page"{% endif %}>About</a></li>
+        <li><a href="{{ url_for('main.contact') }}" {% if request.endpoint == 'main.contact' %}aria-current="page"{% endif %}>Contact</a></li>
+      </ul>
+    </nav>
+
+    <search>
+      <form class="nav-search" action="{{ url_for('products.search') }}" method="GET">
+        <label for="nav-search-input" class="visually-hidden">Search products</label>
+        <input
+          id="nav-search-input"
+          type="search"
+          name="q"
+          value="{{ request.args.get('q', '') }}"
+          placeholder="Search gear or ASIN..."
+          autocorrect="off"
+          autocapitalize="none"
+          spellcheck="false"
+        >
+        <button type="submit">Go</button>
+      </form>
+    </search>
+
+    <button
+      type="button"
+      class="mobile-menu-btn"
+      data-drawer-open
+      aria-controls="mobile-drawer"
+      aria-expanded="false"
+      aria-label="Open navigation menu"
+    >
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<aside id="mobile-drawer" class="mobile-drawer" aria-label="Mobile Navigation" hidden>
+  <div class="mobile-drawer-header">
+    <span class="brand-logo">VYRO</span>
+    <button type="button" class="btn btn-outline btn-sm" data-drawer-close aria-label="Close navigation menu">Close</button>
+  </div>
+
+  <search>
+    <form class="filter-field" action="{{ url_for('products.search') }}" method="GET">
+      <label for="mobile-search-input" class="visually-hidden">Search products</label>
+      <input id="mobile-search-input" class="form-control" type="search" name="q" placeholder="Search products...">
+      <button type="submit" class="btn btn-primary btn-sm">Search</button>
+    </form>
+  </search>
+
+  <nav aria-label="Mobile Links">
+    <ul class="mobile-drawer-nav">
+      <li><a href="{{ url_for('main.index') }}">Home</a></li>
+      <li><a href="{{ url_for('products.list_products') }}">Products</a></li>
+      <li>{% include "components/category_menu.html" %}</li>
+      <li><a href="{{ url_for('main.videos') }}">Videos &amp; Reels</a></li>
+      <li><a href="{{ url_for('main.about') }}">About VYRO</a></li>
+      <li><a href="{{ url_for('main.contact') }}">Contact</a></li>
+      <li><a href="{{ url_for('admin.login') }}">Admin Portal</a></li>
+    </ul>
+  </nav>
+</aside>
+
+
+{% include "components/category_events.html" %}

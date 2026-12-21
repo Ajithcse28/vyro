@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% from "components/product_card.html" import render_product_card %}
+
+{% block title %}Search Results{% if q %} for "{{ q }}"{% endif %} — {{ site_name }}{% endblock %}
+{% block meta_description %}Search VYRO curated Amazon India products by keyword, category, or ASIN.{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <span class="section-eyebrow">Search</span>
+    <h1>Search Products</h1>
+
+    <search>
+      <form class="filter-bar" action="{{ url_for('products.search') }}" method="GET" style="margin-top: 1.5rem;">
+        <div class="filter-field">
+          <label for="search-q">Search Query</label>
+          <input
+            id="search-q"
+            class="form-control"
+            type="search"
+            name="q"
+            value="{{ q }}"
+            placeholder="Search by product name, spec, or ASIN..."
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+          >
+        </div>
+
+        <div class="filter-field">
+          <label for="search-category">Category</label>
+          <select id="search-category" class="form-control" name="category">
+            <option value="">All Categories</option>
+            {% for cat in categories %}
+              <option value="{{ cat.slug }}" {% if category_slug == cat.slug %}selected{% endif %}>{{ cat.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label for="search-sort">Sort</label>
+          <select id="search-sort" class="form-control" name="sort">
+            <option value="latest" {% if sort_by == 'latest' %}selected{% endif %}>Latest</option>
+            <option value="price_asc" {% if sort_by == 'price_asc' %}selected{% endif %}>Verified Price: Low to High</option>
+            <option value="price_desc" {% if sort_by == 'price_desc' %}selected{% endif %}>Verified Price: High to Low</option>
+            <option value="name" {% if sort_by == 'name' %}selected{% endif %}>Name (A–Z)</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Search</button>
+      </form>
+    </search>
+
+    {% if q or category_slug %}
+      <p style="margin-bottom: 1.5rem;">
+        Showing <strong>{{ products|length }}</strong> result(s)
+        {% if q %}for "<strong>{{ q }}</strong>"{% endif %}.
+      </p>
+
+      {% if products %}
+        <div class="grid-cards">
+          {% for product in products %}
+            {{ render_product_card(product) }}
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="empty-state">
+          <h2>No products matched your search</h2>
+          <p>We did not find any published products matching "{{ q or category_slug }}". Try another keyword or browse our full catalog.</p>
+          <a class="btn btn-primary" href="{{ url_for('products.list_products') }}">Browse All Products</a>
+        </div>
+      {% endif %}
+    {% else %}
+      <div class="empty-state">
+        <h2>Start typing to search VYRO</h2>
+        <p>Search by product name, feature, or 10-character Amazon ASIN (for example, <code>B0DCZ3WDTB</code>).</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,95 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Overview — {{ site_name }}{% endblock %}
+{% block page_heading %}Overview{% endblock %}
+{% block admin_content %}
+<div class="kpi-grid">
+  {% for label, value, href in [
+    ('Products', metrics.total_products, url_for('admin.products')),
+    ('Published', metrics.published_products, url_for('admin.products', status='published')),
+    ('Drafts', metrics.draft_products, url_for('admin.products', status='draft')),
+    ('Categories', metrics.total_categories, url_for('admin.categories')),
+    ('Videos', metrics.total_videos, url_for('admin.videos')),
+    ('Unread messages', metrics.unread_messages, url_for('admin.messages'))
+  ] %}
+    <a class="kpi-card" href="{{ href }}">
+      <span class="kpi-label">{{ label }}</span>
+      <strong class="kpi-value">{{ value }}</strong>
+    </a>
+  {% endfor %}
+</div>
+<div class="overview-columns">
+  <section>
+    <div class="section-header" style="margin-bottom: 1rem;">
+      <h2 style="font-size: 1.2rem;">Recent Products</h2>
+      <a class="btn btn-primary btn-sm" href="{{ url_for('admin.products') }}">All products →</a>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Status</th>
+            <th>Price</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for product in recent_products %}
+            <tr>
+              <td>{% include "admin/product_cell.html" %}</td>
+              <td>
+                <span class="badge {{ 'badge-verified' if product.is_published else 'badge-pending' }}">
+                  {{ product.publication_status|title }}
+                </span>
+              </td>
+              <td>{{ product.formatted_price or 'Pending' }}</td>
+            </tr>
+          {% else %}
+            <tr><td colspan="3">No products yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-header" style="margin-bottom: 1rem;">
+      <h2 style="font-size: 1.2rem;">Recent Messages</h2>
+      <a class="btn btn-outline btn-sm" href="{{ url_for('admin.messages') }}">All messages →</a>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Sender</th>
+            <th>Subject</th>
+            <th>State</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for msg in recent_messages %}
+            <tr>
+              <td>{{ msg.name }}</td>
+              <td><a href="{{ url_for('admin.reply_message', message_id=msg.id) }}">{{ msg.subject }} ↗</a></td>
+              <td>
+                <span class="badge {{ 'badge-cyan' if not msg.is_read else 'badge-verified' }}">
+                  {{ 'Unread' if not msg.is_read else 'Read' }}
+                </span>
+              </td>
+            </tr>
+          {% else %}
+            <tr><td colspan="3">No contact messages yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+<div class="alert {{ 'alert-success' if paapi_status.configured else 'alert-warning' }}" style="margin-bottom: 1.75rem;">
+  <div>
+    <strong>Amazon PA-API 5.0 Status:</strong>
+    <span>{{ 'Credentials configured' if paapi_status.configured else 'Not configured' }} — {{ paapi_status.message }}</span>
+  </div>
+  <span class="mono-code">Tag: {{ paapi_status.partner_tag }}</span>
+</div>
+
+{% endblock %}

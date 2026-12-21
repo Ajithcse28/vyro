@@ -1,0 +1,46 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Admin Login — {{ site_name }}{% endblock %}
+{% block workspace %}
+<section class="login-layout">
+  <div class="login-cover" aria-hidden="true">
+    <span class="cover-word">VYRO</span>
+    <img class="login-portrait" src="{{ url_for('static',filename='img/creator.png') }}" alt="">
+    <img class="cover-tool keys" src="{{ url_for('static',filename='img/61Q6mzjZsXL.avif') }}" alt="">
+    <img class="cover-tool cutters" src="{{ url_for('static',filename='img/613qHDJIejL.avif') }}" alt="">
+  </div>
+  <div class="login-panel">
+    <span class="stamp">VYRO / Administrator</span>
+    <h1>Sign in<span>.</span></h1>
+      <form method="POST" action="{{ url_for('admin.login', next=request.args.get('next')) }}" style="margin-top: 1.5rem;">
+        {{ form.hidden_tag() }}
+
+        <div class="form-group">
+          <label for="username">Username or Email</label>
+          {{ form.username(class="form-control", id="username", autocomplete="username", autocorrect="off", autocapitalize="none", spellcheck="false", required=True) }}
+          {% for error in form.username.errors %}
+            <span class="form-error" role="alert">{{ error }}</span>
+          {% endfor %}
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div style="display: flex; gap: 0.5rem; align-items: stretch;">
+            {{ form.password(class="form-control", id="password", autocomplete="current-password", required=True) }}
+            <button type="button" class="btn btn-outline btn-sm" data-toggle-password="password" aria-pressed="false" aria-label="Show password">Show</button>
+          </div>
+          <small class="form-hint" id="password-hint" role="status"></small>
+          {% for error in form.password.errors %}
+            <span class="form-error" role="alert">{{ error }}</span>
+          {% endfor %}
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1.4rem;">
+          {{ form.remember_me(id="remember_me") }}
+          <label for="remember_me" style="margin: 0; font-size: 0.92rem; color: var(--text-secondary);">Keep me signed in on this device</label>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Sign In</button>
+      </form>
+  </div>
+</section>
+{% endblock %}

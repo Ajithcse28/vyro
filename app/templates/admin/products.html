@@ -1,0 +1,70 @@
+{% extends "admin/base_admin.html" %}
+
+{% block title %}Manage Products — {{ site_name }} Admin{% endblock %}
+{% block page_heading %}Product Management{% endblock %}
+
+{% block admin_content %}
+<div class="section-header" style="margin-bottom: 1.25rem;">
+  <div class="inline-actions">
+    <a class="btn {{ 'btn-primary' if status_filter == 'all' else 'btn-outline' }} btn-sm" href="{{ url_for('admin.products') }}">All</a>
+    <a class="btn {{ 'btn-primary' if status_filter == 'published' else 'btn-outline' }} btn-sm" href="{{ url_for('admin.products', status='published') }}">Published</a>
+    <a class="btn {{ 'btn-primary' if status_filter == 'draft' else 'btn-outline' }} btn-sm" href="{{ url_for('admin.products', status='draft') }}">Drafts</a>
+  </div>
+  <a class="btn btn-primary btn-sm" href="{{ url_for('admin.create_product') }}">+ New Product</a>
+</div>
+
+<div class="table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Product &amp; ASIN</th>
+        <th>Category</th>
+        <th>Price Status</th>
+        <th>Publication</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for product in products %}
+        <tr>
+          <td>{% include "admin/product_cell.html" %}</td>
+          <td>{{ product.category.name }}</td>
+          <td>
+            {% if product.has_verified_price %}
+              <span class="price-value" style="font-size: 1rem;">{{ product.formatted_price }}</span>
+              <span class="badge badge-verified">Verified</span>
+            {% else %}
+              <span class="badge badge-pending">{{ product.price_verification_status|title }}</span>
+            {% endif %}
+          </td>
+          <td>
+            <span class="badge {{ 'badge-verified' if product.is_published else 'badge-pending' }}">
+              {{ product.publication_status|title }}
+            </span>
+          </td>
+          <td>
+            <div class="inline-actions">
+              <a class="btn btn-outline btn-sm" href="{{ url_for('admin.edit_product', product_id=product.id) }}">Edit</a>
+              <a class="btn btn-outline btn-sm" href="{{ url_for('products.detail', slug=product.slug) }}" target="_blank" rel="noopener">Preview</a>
+              <form method="POST" action="{{ url_for('admin.toggle_product_publish', product_id=product.id) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-outline btn-sm">
+                  {{ 'Unpublish' if product.is_published else 'Publish' }}
+                </button>
+              </form>
+              <form method="POST" action="{{ url_for('admin.delete_product', product_id=product.id) }}" data-confirm="Delete '{{ product.name }}'? This cannot be undone.">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+      {% else %}
+        <tr>
+          <td colspan="5">No products found for this filter.</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

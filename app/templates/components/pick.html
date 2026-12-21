@@ -1,0 +1,8 @@
+{% from "components/preview.html" import preview %}
+<section class="pick" aria-roledescription="slide" aria-label="{{ slide.index }} of {{ slide.length }}" data-asin="{{ product.asin }}">
+  {{ preview(product, "pick-photo", static_page=standalone|default(false), priority=slide.first) }}
+  <span class="stamp">{{ product.category.name }}</span>
+  <h2>{{ product.name }}</h2>
+  <a class="price-link" href="{{ product.affiliate_url }}" target="_blank" rel="nofollow sponsored noopener noreferrer">Check Live Price on Amazon ↗</a>
+  {% if not standalone %}<a class="details-link" href="{{ url_for('products.detail',slug=product.slug) }}">View details →</a>{% endif %}
+</section>

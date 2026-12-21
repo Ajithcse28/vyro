@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}404 Page Not Found — {{ site_name }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container" style="max-width: 680px; text-align: center;">
+    <div class="form-panel">
+      <p class="mono-code" style="font-size: 1rem;">ERROR 404</p>
+      <h1 style="margin-top: 0.5rem;">Page Not Found</h1>
+      <p style="margin-top: 0.9rem;">
+        The page or product you requested could not be found on VYRO. It may have been moved, unpublished, or the URL may contain a typo.
+      </p>
+      <div class="hero-actions" style="justify-content: center; margin-top: 1.5rem;">
+        <a class="btn btn-primary" href="{{ url_for('main.index') }}">Return Home</a>
+        <a class="btn btn-outline" href="{{ url_for('products.list_products') }}">Browse Products</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,21 @@
+<style>
+.preview-frame .photo-link{display:block;width:100%;height:100%}
+.preview-frame .preview-alternative{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:100%;height:100%;background:#f0eee8;color:#201f1b;text-decoration:none;text-align:center;font:14px/1.4 system-ui,sans-serif}
+.preview-frame .preview-alternative strong{text-decoration:underline}
+.preview-frame .photo-link + .preview-alternative{display:none}
+.listing-photo .preview-alternative{height:220px}
+.pick-photo .preview-alternative{height:clamp(180px,25vw,285px)}
+.preview-alternative svg{max-height:48%}
+</style>
+<script>
+(() => {
+  function checkPhoto(img) {
+    if (img.naturalWidth < 2 || img.naturalHeight < 2) img.parentElement?.remove();
+  }
+  document.querySelectorAll('.preview-frame .photo-link img').forEach(img => {
+    img.addEventListener('load', () => checkPhoto(img), {once:true});
+    img.addEventListener('error', () => checkPhoto(img), {once:true});
+    if (img.complete) checkPhoto(img);
+  });
+})();
+</script>

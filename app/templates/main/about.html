@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}About {{ site_name }} — {{ creator_name }}{% endblock %}
+{% block meta_description %}Learn about VYRO, its honest Amazon India product verification principles, and creator {{ creator_name }}.{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <span class="section-eyebrow">Our Mission</span>
+    <h1>About VYRO</h1>
+    <p style="max-width: 72ch; margin-top: 0.9rem; font-size: 1.08rem;">
+      VYRO (<strong>{{ site_tagline }}</strong>) is an independent Amazon India product discovery and review platform built by {{ creator_name }}. Our goal is straightforward: surface dependable tech gear with accurate specifications, transparent price-verification timestamps, and zero fabricated claims.
+    </p>
+
+    <div class="creator-card" style="margin-top: 2rem;">
+      <img
+        class="creator-avatar"
+        src="{{ url_for('static', filename='img/creator.png') }}"
+        alt="{{ creator_name }}"
+        width="220"
+        height="220"
+      >
+      <div>
+        <span class="section-eyebrow">Founder &amp; Creator</span>
+        <h2>{{ creator_name }}</h2>
+        <p style="margin-top: 0.6rem;">
+          Tech creator and curator sharing practical hardware breakdowns, power accessories, and everyday carry recommendations across YouTube and Instagram. A formal creator portrait will be added soon.
+        </p>
+        <div class="social-row">
+          <a class="btn btn-primary btn-sm" href="{{ creator_youtube_url }}" target="_blank" rel="noopener noreferrer">YouTube Channel</a>
+          <a class="btn btn-outline btn-sm" href="{{ creator_instagram_url }}" target="_blank" rel="noopener noreferrer">Instagram (@itsme_jeevs)</a>
+          <a class="btn btn-outline btn-sm" href="mailto:{{ creator_email }}">{{ creator_email }}</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-cards" style="margin-top: 2.5rem;">
+      <article class="card" style="padding: 1.5rem;">
+        <h3>1. Verified Sources Only</h3>
+        <p style="margin-top: 0.5rem;">
+          Every product links directly to its exact Amazon India ASIN. Images are sourced solely from authorized Amazon channels or admin-supplied authorized assets.
+        </p>
+      </article>
+      <article class="card" style="padding: 1.5rem;">
+        <h3>2. Honest INR Pricing</h3>
+        <p style="margin-top: 0.5rem;">
+          We never guess or scrape prices. When live PA-API or admin verification is pending, VYRO clearly tells you to check the live price directly on Amazon.in.
+        </p>
+      </article>
+      <article class="card" style="padding: 1.5rem;">
+        <h3>3. Zero Fake Reviews</h3>
+        <p style="margin-top: 0.5rem;">
+          VYRO never publishes synthetic customer testimonials, star ratings, or AI-generated product photos. What you see is verified and transparent.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+{% endblock %}
+

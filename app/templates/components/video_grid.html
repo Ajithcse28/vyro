@@ -1,0 +1,22 @@
+<div class="video-shelf">
+  {% for video in videos %}
+    <article class="video-entry">
+      <iframe class="clip{% if video.is_instagram %} reel{% endif %}" src="{{ video.embed_url }}" title="{{ video.platform }} · {{ video.title }}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+      <div class="video-info">
+        <span class="stamp">{{ video.platform }}</span>
+        <h3>{{ video.title }}</h3>
+        {% if video.description %}<p>{{ video.description }}</p>{% endif %}
+        <div class="channel-links">
+          <a href="{{ video.youtube_url }}" target="_blank" rel="noopener noreferrer">Watch on {{ video.platform }} ↗</a>
+          {% if not on_product and video.product and video.product.is_published %}
+            {% if standalone %}
+              <a href="{{ video.product.affiliate_url }}" target="_blank" rel="nofollow sponsored noopener noreferrer">View on Amazon ↗</a>
+            {% else %}
+              <a href="{{ url_for('products.detail', slug=video.product.slug) }}">View product →</a>
+            {% endif %}
+          {% endif %}
+        </div>
+      </div>
+    </article>
+  {% endfor %}
+</div>

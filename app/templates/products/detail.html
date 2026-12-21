@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% from "components/product_card.html" import render_product_card %}
+
+{% block title %}{{ product.name }} — {{ site_name }}{% endblock %}
+{% block meta_description %}{{ product.short_description }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumb">
+        <li><a href="{{ url_for('main.index') }}">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href="{{ url_for('products.list_products') }}">Products</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href="{{ url_for('products.category_detail', slug=product.category.slug) }}">{{ product.category.name }}</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">{{ product.name }}</li>
+      </ol>
+    </nav>
+
+    {% if is_admin_preview %}
+      <div class="alert alert-warning" style="margin-bottom: 1.5rem;">
+        <span><strong>Admin Draft Preview:</strong> This product is currently a draft and is hidden from public visitors.</span>
+        <a class="btn btn-outline btn-sm" href="{{ url_for('admin.edit_product', product_id=product.id) }}">Edit Product</a>
+      </div>
+    {% endif %}
+
+    <div class="product-detail-layout">
+      <div>
+{% from "components/preview.html" import preview %}
+{{ preview(product, "detail-media-card", priority=true) }}
+        {% if product.images|length > 1 %}
+          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 0.75rem; margin-top: 1rem;">
+            {% for img in product.images %}
+              <div class="card" style="aspect-ratio: 1/1; overflow: hidden;">
+                <img src="{{ img.image_url }}" alt="{{ img.alt_text }}" width="120" height="120" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;">
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+
+      <div>
+        <div class="product-meta-row" style="margin-bottom: 0.85rem;">
+          <a class="badge badge-cyan" href="{{ url_for('products.category_detail', slug=product.category.slug) }}">{{ product.category.name }}</a>
+          <span class="mono-code">Amazon ASIN: {{ product.asin }}</span>
+        </div>
+
+        <h1>{{ product.name }}</h1>
+        <p style="margin-top: 0.85rem; font-size: 1.06rem;">{{ product.short_description }}</p>
+
+        <div class="form-panel" style="padding: 1.35rem; margin-block: 1.5rem;">
+          <div class="product-meta-row">
+            <div>
+              <div style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 0.25rem;">Amazon India Price Status</div>
+              {% if product.has_verified_price %}
+                <div class="price-value" style="font-size: 1.85rem;">{{ product.formatted_price }}</div>
+              {% else %}
+                <div class="price-unverified-text" style="font-size: 1.15rem;">Price Verification Pending — Check Live Price on Amazon</div>
+              {% endif %}
+            </div>
+
+            {% if product.has_verified_price %}
+              <span class="badge badge-verified">Verified INR Price</span>
+            {% else %}
+              <span class="badge badge-pending">Unverified / Live Check</span>
+            {% endif %}
+          </div>
+
+          <p style="font-size: 0.88rem; margin-top: 0.75rem; margin-bottom: 1rem;">
+            {% if product.has_verified_price and product.last_price_verified_at %}
+              Last verified on {{ product.last_price_verified_at.strftime('%d %b %Y, %H:%M UTC') }}.
+              {% if product.price_verification_note %}({{ product.price_verification_note }}){% endif %}
+            {% else %}
+              {{ product.price_verification_note or "VYRO never invents or scrapes prices. Click below to view the live INR price directly on Amazon India." }}
+            {% endif %}
+          </p>
+
+          <div class="inline-actions">
+            <a
+              class="btn btn-amazon"
+              href="{{ product.affiliate_url }}"
+              target="_blank"
+              rel="nofollow sponsored noopener noreferrer"
+            >
+              Check Price on Amazon India
+            </a>
+            <a class="btn btn-outline" href="{{ url_for('main.affiliate_disclosure') }}">Affiliate Disclosure</a>
+          </div>
+        </div>
+
+        <h2>Overview</h2>
+        <p style="white-space: pre-line; margin-top: 0.65rem;">{{ product.description }}</p>
+
+        {% if product.specifications %}
+          <h2 style="margin-top: 2rem;">Specifications</h2>
+          <table class="specs-table">
+            <tbody>
+              {% for spec in product.specifications %}
+                <tr>
+                  <th scope="row">{{ spec.label }}</th>
+                  <td>{{ spec.value }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        {% endif %}
+      </div>
+    </div>
+
+    {% set videos = product.videos|selectattr('is_published')|list %}
+    {% if videos %}
+      <section style="margin-top:3rem">
+        <h2>Watch this product</h2>
+        {% with on_product=true %}{% include "components/video_grid.html" %}{% endwith %}
+      </section>
+    {% endif %}
+    {% if related_products %}
+      <section style="margin-top: 3.5rem;">
+        <h2 style="margin-bottom: 1.25rem;">More in {{ product.category.name }}</h2>
+        <div class="grid-cards">
+          {% for rel in related_products %}
+            {{ render_product_card(rel) }}
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

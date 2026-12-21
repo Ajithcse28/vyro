@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Terms and Conditions — {{ site_name }}{% endblock %}
+{% block meta_description %}Terms and Conditions governing use of the VYRO product discovery platform.{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container" style="max-width: 820px;">
+    <span class="section-eyebrow">Legal</span>
+    <h1>Terms and Conditions</h1>
+    <p style="margin-top: 0.75rem;">Last updated: December 2026</p>
+
+    <div class="form-panel" style="margin-top: 1.5rem;">
+      <h2>1. Platform Purpose</h2>
+      <p>
+        VYRO provides curated product discovery and informational content linking to Amazon India. VYRO is not an e-commerce store and does not directly process payments, shipping, or warranty claims.
+      </p>
+
+      <h2>2. Pricing &amp; Availability</h2>
+      <p>
+        Prices and availability on Amazon India change dynamically. VYRO displays verified INR pricing only when confirmed via Amazon PA-API or administrator verification with timestamp, and otherwise instructs visitors to check live pricing directly on Amazon.in.
+      </p>
+
+      <h2>3. Intellectual Property</h2>
+      <p>
+        Brand names, ASINs, and trademarks belong to their respective owners. All VYRO original review text and site design belong to {{ creator_name }}.
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}

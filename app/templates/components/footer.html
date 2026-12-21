@@ -1,0 +1,55 @@
+<footer id="site-footer" class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand-logo" href="{{ url_for('main.index') }}">
+          <img class="brand-mark" src="{{ url_for('static', filename='img/favicon.svg') }}" alt="" width="32" height="32" loading="lazy">
+          <span>VYRO</span>
+        </a>
+        <p style="margin-top: 0.85rem;">
+          {{ site_tagline }} — Curated Amazon India tech discovery built with honest product data, verified affiliate destinations, and transparent pricing status by {{ creator_name }}.
+        </p>
+        <div class="social-row">
+          <a class="btn btn-outline btn-sm" href="{{ creator_youtube_url }}" target="_blank" rel="noopener noreferrer">YouTube</a>
+          <a class="btn btn-outline btn-sm" href="{{ creator_instagram_url }}" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a class="btn btn-outline btn-sm" href="mailto:{{ creator_email }}">Email</a>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="footer-heading">Explore</h2>
+        <ul class="footer-links">
+          <li><a href="{{ url_for('main.index') }}">Home</a></li>
+          <li><a href="{{ url_for('products.list_products') }}">Products</a></li>
+          <li><a href="{{ url_for('products.categories') }}">Categories</a></li>
+          <li><a href="{{ url_for('main.videos') }}">Videos &amp; Reels</a></li>
+          <li><a href="{{ url_for('products.search') }}">Search</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="footer-heading">Platform</h2>
+        <ul class="footer-links">
+          <li><a href="{{ url_for('main.about') }}">About VYRO</a></li>
+          <li><a href="{{ url_for('main.contact') }}">Contact Us</a></li>
+          <li><a href="{{ url_for('admin.login') }}">Admin Login</a></li>
+          <li><a href="{{ url_for('main.sitemap') }}">XML Sitemap</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="footer-heading">Compliance &amp; Legal</h2>
+        <ul class="footer-links">
+          <li><a href="{{ url_for('main.affiliate_disclosure') }}">Affiliate Disclosure</a></li>
+          <li><a href="{{ url_for('main.privacy') }}">Privacy Policy</a></li>
+          <li><a href="{{ url_for('main.terms') }}">Terms &amp; Conditions</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 {{ site_name }} &middot; Created by {{ creator_name }}.</span>
+      <span>As an Amazon Associate, VYRO earns from qualifying purchases on Amazon.in.</span>
+    </div>
+  </div>
+</footer>

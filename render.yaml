@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: vyro-platform
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn wsgi:app --bind 0.0.0.0:$PORT --workers 2 --threads 4
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: FLASK_APP
+        value: wsgi.py
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: AMAZON_AFFILIATE_TAG
+        value: jeevanandh0a2-21
+      - key: AMAZON_MARKETPLACE_DOMAIN
+        value: amazon.in
+      - key: SESSION_COOKIE_SECURE
+        value: "true"
+      - key: SITE_URL
+        sync: false

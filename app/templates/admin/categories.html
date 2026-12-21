@@ -1,0 +1,87 @@
+{% extends "admin/base_admin.html" %}
+
+{% block title %}Categories — {{ site_name }} Admin{% endblock %}
+{% block page_heading %}Category Management{% endblock %}
+
+{% block admin_content %}
+<div class="admin-two-col">
+  <div class="form-panel">
+    <h2 style="font-size: 1.2rem; margin-bottom: 1.15rem;">
+      {{ 'Edit Category: ' + editing_category.name if editing_category else 'Create Category' }}
+    </h2>
+    <form method="POST" action="{{ url_for('admin.categories') }}">
+      {{ form.hidden_tag() }}
+      {% if editing_category %}
+        <input type="hidden" name="category_id" value="{{ editing_category.id }}">
+      {% endif %}
+
+      <div class="form-group">
+        <label for="cat-name">Category Name</label>
+        {{ form.name(class="form-control", id="cat-name", required=True) }}
+        {% for error in form.name.errors %}<span class="form-error" role="alert">{{ error }}</span>{% endfor %}
+      </div>
+
+      <div class="form-group">
+        <label for="cat-slug">Slug (optional)</label>
+        {{ form.slug(class="form-control", id="cat-slug") }}
+        {% for error in form.slug.errors %}<span class="form-error" role="alert">{{ error }}</span>{% endfor %}
+      </div>
+
+      <div class="form-group">
+        <label for="cat-desc">Description</label>
+        {{ form.description(class="form-control", id="cat-desc") }}
+      </div>
+
+      <div class="form-group">
+        <label for="cat-icon">Icon Style</label>
+        {{ form.icon_name(class="form-control", id="cat-icon") }}
+      </div>
+
+      <div class="form-group">
+        <label for="cat-order">Sort Order</label>
+        {{ form.sort_order(class="form-control", id="cat-order", inputmode="numeric") }}
+      </div>
+
+      <div class="inline-actions">
+        <button type="submit" class="btn btn-primary">{{ 'Update Category' if editing_category else 'Add Category' }}</button>
+        {% if editing_category %}
+          <a class="btn btn-outline" href="{{ url_for('admin.categories') }}">Cancel</a>
+        {% endif %}
+      </div>
+    </form>
+  </div>
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Slug</th>
+          <th>Products</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for cat in categories %}
+          <tr>
+            <td><strong>{{ cat.name }}</strong></td>
+            <td><code>{{ cat.slug }}</code></td>
+            <td>{{ cat.products|length }}</td>
+            <td>
+              <div class="inline-actions">
+                <a class="btn btn-outline btn-sm" href="{{ url_for('admin.categories', edit=cat.id) }}">Edit</a>
+                <form method="POST" action="{{ url_for('admin.delete_category', category_id=cat.id) }}" data-confirm="Delete category '{{ cat.name }}'?">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <button type="submit" class="btn btn-danger btn-sm" {% if cat.products %}disabled title="Has assigned products"{% endif %}>Delete</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="4">No categories yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

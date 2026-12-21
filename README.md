@@ -72,3 +72,9 @@ Ready for **Render**, **Railway**, **Koyeb**, or **PythonAnywhere** (using `Proc
 - **Database Hosting:** Use a free-tier MySQL provider (e.g., Aiven for MySQL Free Tier, TiDB Cloud Serverless, or Railway MySQL) and set `DATABASE_URL` (`mysql+pymysql://...`).
 - **Ephemeral Filesystem Limitation:** Free PaaS dynos (like Render Free) reset local disk on redeploy/sleep. Prefer entering **Authorized Amazon HTTPS Image URLs** (`*.media-amazon.com`) rather than relying on local `app/static/uploads/` files in ephemeral free hosting.
 - **Required Production Environment Variables:** `FLASK_ENV=production`, `SECRET_KEY`, `DATABASE_URL`, `SITE_URL`, `SESSION_COOKIE_SECURE=true`, `AMAZON_AFFILIATE_TAG=jeevanandh0a2-21`, and optionally `AMAZON_PAAPI_ACCESS_KEY` / `AMAZON_PAAPI_SECRET_KEY`.
+
+## Vercel public storefront
+
+Import this GitHub repository with storefront as the Vercel Root Directory. The static site includes the published catalog and videos. The Flask admin portal, database, contact form and local credentials stay separate. Use a plan eligible for commercial traffic before launching the affiliate store.
+
+To refresh after editing the local catalog, set DATABASE_URL to the catalog database, run python export_site.py from the repository root, review storefront/index.html and commit that file. Never commit your instance directory, uploads containing private information or environment credentials.

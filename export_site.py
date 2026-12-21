@@ -23,6 +23,8 @@ with app.test_request_context("/"):
             data = b64encode(photo.read_bytes()).decode("ascii")
             html = html.replace(f'src="{src}"', f'src="data:image/avif;base64,{data}"')
     (out / "index.html").write_text(html, encoding="utf-8")
+    Path("storefront").mkdir(exist_ok=True)
+    Path("storefront/index.html").write_text(html, encoding="utf-8")
 with ZipFile(out / "vyro-static.zip", "w", ZIP_DEFLATED) as bundle:
     bundle.write(out / "index.html", "index.html")
 with ZipFile(out / "vyro-vps.zip", "w", ZIP_DEFLATED) as bundle:

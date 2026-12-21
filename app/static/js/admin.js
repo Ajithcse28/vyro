@@ -76,3 +76,14 @@ if (loginPassword) {
   loginPassword.addEventListener('keyup', checkInput);
   loginPassword.addEventListener('input', checkInput);
 }
+
+const videoProduct = document.getElementById('vid-product');
+if (videoProduct) {
+  const preview = document.getElementById('linked-product-preview');
+  function showLinkedProduct() {
+    const template = document.getElementById('product-preview-' + videoProduct.value);
+    preview.replaceChildren(template ? template.content.cloneNode(true) : '');
+  }
+  videoProduct.addEventListener('change', showLinkedProduct);
+  showLinkedProduct();
+}

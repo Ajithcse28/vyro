@@ -676,6 +676,7 @@ def videos():
     return render_template(
         "admin/videos.html",
         videos=video_list,
+        products=all_products,
         form=form,
         editing_video=editing_video,
     )

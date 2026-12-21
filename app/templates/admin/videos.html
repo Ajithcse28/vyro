@@ -31,6 +31,10 @@
       <div class="form-group">
         <label for="vid-product">Linked Product (optional)</label>
         {{ form.product_id(class="form-control", id="vid-product") }}
+        {% for item in products %}
+          <template id="product-preview-{{ item.id }}">{% include 'components/video_product.html' %}</template>
+        {% endfor %}
+        <div id="linked-product-preview" aria-live="polite"></div>
       </div>
 
       <div class="form-group">

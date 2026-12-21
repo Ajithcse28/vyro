@@ -6,14 +6,13 @@
         <span class="stamp">{{ video.platform }}</span>
         <h3>{{ video.title }}</h3>
         {% if video.description %}<p>{{ video.description }}</p>{% endif %}
+        {% if video.product and video.product.is_published %}
+          {% with item=video.product %}{% include 'components/video_product.html' %}{% endwith %}
+        {% endif %}
         <div class="channel-links">
           <a href="{{ video.youtube_url }}" target="_blank" rel="noopener noreferrer">Watch on {{ video.platform }} ↗</a>
-          {% if not on_product and video.product and video.product.is_published %}
-            {% if standalone %}
-              <a href="{{ video.product.affiliate_url }}" target="_blank" rel="nofollow sponsored noopener noreferrer">View on Amazon ↗</a>
-            {% else %}
-              <a href="{{ url_for('products.detail', slug=video.product.slug) }}">View product →</a>
-            {% endif %}
+          {% if not standalone and not on_product and video.product and video.product.is_published %}
+            <a href="{{ url_for('products.detail', slug=video.product.slug) }}">View product →</a>
           {% endif %}
         </div>
       </div>

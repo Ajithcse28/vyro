@@ -17,7 +17,15 @@ def test_publish_and_hide_reel(app, client):
     login_admin(client)
     product = Product.query.first()
     url = "/admin/videos"
-    token = extract_csrf_token(client.get(url).data)
+    from markupsafe import escape
+    from app.extensions import db
+    product.image_url = "https://example.org/photo.jpg"
+    db.session.commit()
+    form = client.get(url).get_data(as_text=True)
+    assert f'product-preview-{product.id}' in form
+    link = f'class="video-product" href="{escape(product.affiliate_url)}"'
+    assert link in form
+    token = extract_csrf_token(form.encode())
     data = dict(title="Clip for testing", youtube_url="https://instagram.com/reel/Ab12_X-9012/?igsh=test",
                 product_id=product.id, csrf_token=token, is_published="y")
     assert client.post(url, data=data).status_code == 302
@@ -27,6 +35,7 @@ def test_publish_and_hide_reel(app, client):
     for path in pages:
         html = client.get(path).get_data(as_text=True)
         assert "https://www.instagram.com/reel/Ab12_X-9012/embed/" in html
+        assert link in html and 'src="https://example.org/photo.jpg"' in html
         assert "Watch on Instagram" in html and "igsh=test" not in html
     data["video_id_db"] = item.id
     data.pop("is_published")
